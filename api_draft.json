@@ -1,0 +1,60 @@
+{
+  "POST /api/students": {
+    "requestBody": {
+      "username": "somchai01",
+      "password": "Test@1234",
+      "fullname": "สมชาย ใจดี",
+      "email": "somchai@example.com",
+      "birthdate": "2007-05-14",
+      "gender": "male",
+      "level": "ปวส.1",
+      "interest": ["backend", "database"],
+      "address": "123 ถนนตัวอย่าง จังหวัดสุราษฎร์ธานี 84000"
+    },
+    "responses": {
+      "201 Created": {
+        "status": "success",
+        "message": "ลงทะเบียนนักศึกษาสำเร็จ",
+        "data": {
+          "id": 1,
+          "username": "somchai01",
+          "fullname": "สมชาย ใจดี",
+          "email": "somchai@example.com",
+          "birthdate": "2007-05-14",
+          "gender": "male",
+          "level": "ปวส.1",
+          "interest": ["backend", "database"],
+          "address": "123 ถนนตัวอย่าง จังหวัดสุราษฎร์ธานี 84000"
+        }
+      },
+      "400 Bad Request": {
+        "status": "error",
+        "message": "กรุณากรอกข้อมูลให้ครบถ้วน",
+        "data": null
+      }
+    }
+  },
+  "PATCH /api/students/:id": {
+    "requestBody": {
+      "email": "somchai.new@example.com",
+      "address": "99 ถนนใหม่ จังหวัดสุราษฎร์ธานี 84000"
+    },
+    "responses": {
+      "200 OK": {
+        "status": "success",
+        "message": "แก้ไขข้อมูลนักศึกษาสำเร็จ",
+        "data": {
+          "id": 1,
+          "username": "somchai01",
+          "fullname": "สมชาย ใจดี",
+          "email": "somchai.new@example.com",
+          "birthdate": "2007-05-14",
+          "gender": "male",
+          "level": "ปวส.1",
+          "interest": ["backend", "database"],
+          "address": "99 ถนนใหม่ จังหวัดสุราษฎร์ธานี 84000"
+        }
+      }
+    }
+  }
+}

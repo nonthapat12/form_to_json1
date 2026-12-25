@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แบบฟอร์มลงทะเบียนนักศึกษา</title>
+  <style>
+    body { font-family: sans-serif; max-width: 640px; margin: 24px auto; padding: 0 16px; }
+    fieldset { margin-bottom: 16px; border: 1px solid #aaa; border-radius: 8px; }
+    .row { margin: 10px 0; }
+    input[type=text], input[type=password], input[type=email], input[type=date], select, textarea {
+      width: 100%; padding: 6px; box-sizing: border-box; }
+    button { padding: 8px 20px; margin-right: 8px; cursor: pointer; }
+    pre { background: #1e293b; color: #e2e8f0; padding: 16px; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>แบบฟอร์มลงทะเบียนนักศึกษา</h1>
+
+  <form id="registerForm">
+    <fieldset>
+      <legend>หมวดที่ 1: ข้อมูลบัญชีผู้ใช้</legend>
+      <div class="row"><label for="username">ชื่อผู้ใช้</label>
+        <input type="text" id="username" name="username" required></div>
+      <div class="row"><label for="password">รหัสผ่าน</label>
+        <input type="password" id="password" name="password" required></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>หมวดที่ 2: ข้อมูลส่วนตัว</legend>
+      <div class="row"><label for="fullname">ชื่อ-นามสกุล</label>
+        <input type="text" id="fullname" name="fullname" required></div>
+      <div class="row"><label for="email">อีเมล</label>
+        <input type="email" id="email" name="email" required></div>
+      <div class="row"><label for="birthdate">วันเกิด</label>
+        <input type="date" id="birthdate" name="birthdate" required></div>
+      <div class="row">เพศ:
+        <label><input type="radio" name="gender" value="male" required> ชาย</label>
+        <label><input type="radio" name="gender" value="female"> หญิง</label>
+        <label><input type="radio" name="gender" value="other"> อื่น ๆ</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>หมวดที่ 3: การศึกษาและข้อมูลเพิ่มเติม</legend>
+      <div class="row"><label for="level">ระดับชั้น</label>
+        <select id="level" name="level" required>
+          <option value="">-- เลือกระดับชั้น --</option>
+          <option>ปวช.1</option><option>ปวช.2</option><option>ปวช.3</option>
+          <option>ปวส.1</option><option>ปวส.2</option>
+        </select></div>
+      <div class="row">ความสนใจ:
+        <label><input type="checkbox" name="interest" value="frontend"> Front-End</label>
+        <label><input type="checkbox" name="interest" value="backend"> Back-End</label>
+        <label><input type="checkbox" name="interest" value="database"> Database</label>
+      </div>
+      <div class="row"><label for="address">ที่อยู่</label>
+        <textarea id="address" name="address" rows="3"></textarea></div>
+    </fieldset>
+
+    <button type="submit">ลงทะเบียน</button>
+    <button type="reset">ล้างข้อมูล</button>
+  </form>
+
+  <h2>ผลลัพธ์ JSON</h2>
+  <pre id="output">ยังไม่มีข้อมูล</pre>
+
+  <script>
+    const form = document.getElementById('registerForm');
+    const output = document.getElementById('output');
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault(); // ป้องกันหน้าเว็บรีเฟรช
+
+      const formData = new FormData(form);
+      const data = {
+        username: formData.get('username'),
+        password: formData.get('password'),
+        fullname: formData.get('fullname'),
+        email: formData.get('email'),
+        birthdate: formData.get('birthdate'),
+        gender: formData.get('gender'),
+        level: formData.get('level'),
+        interest: formData.getAll('interest'), // เก็บเป็น Array
+        address: formData.get('address')
+      };
+
+      output.textContent = JSON.stringify(data, null, 2);
+    });
+
+    form.addEventListener('reset', function () {
+      output.textContent = 'ยังไม่มีข้อมูล';
+    });
+  </script>
+</body>
+</html>
